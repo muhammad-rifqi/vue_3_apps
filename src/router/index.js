@@ -9,18 +9,18 @@ const routes = [
     path: "/home",
     name: "Home",
     component: HomePage,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: "/dashboard",
-    name: "Dashboard",
-    component: DashboardPage,
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: true } // butuh login
   },
   {
     path: "/about",
     name: "About",
     component: AboutPage,
+    meta: { requiresAuth: true }
+  },
+    {
+    path: "/dashboard",
+    name: "Dashboard",
+    component: DashboardPage,
     meta: { requiresAuth: true }
   },
   {
@@ -38,9 +38,9 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const isLoggedIn = localStorage.getItem("isLoggedIn")
   if (to.meta.requiresAuth && !isLoggedIn) {
-    next("/")
+    next("/") 
   } else {
-    next('/dashboard')
+    next() 
   }
 })
 
