@@ -3,6 +3,7 @@ import HomePage from "../components/home/HomePage.vue"
 import AboutPage from "../components/about/AboutPage.vue"
 import LoginPage from "../components/login/LoginPage.vue"
 import DashboardPage from "../components/dashboard/DashboardPage.vue"
+import WilayahPage from "../components/wilayahs/WilayahPage.vue"
 
 const routes = [
   {
@@ -21,6 +22,12 @@ const routes = [
     path: "/dashboard",
     name: "Dashboard",
     component: DashboardPage,
+    meta: { requiresAuth: true }
+  },
+    {
+    path: "/wilayah",
+    name: "Wilayah",
+    component: WilayahPage,
     meta: { requiresAuth: true }
   },
   {

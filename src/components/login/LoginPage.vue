@@ -46,6 +46,7 @@
 <script setup>
 import { ref } from "vue"
 import { useRouter } from "vue-router"
+import axios from 'axios';
 
 const router = useRouter()
 
@@ -53,10 +54,10 @@ const email = ref("")
 const password = ref("")
 const errorMessage = ref("")
 
-const handleLogin = () => {
+const handleLogin =  async () => {
   try {
       // Request ke API login
-      const res = await axios.post("https://example.com/api/login", {
+      const res = await axios.post("https://laravel.rifhandi.com/api/userslogin", {
         email: email.value,
         password: password.value
       })
@@ -65,7 +66,6 @@ const handleLogin = () => {
       if (res.data.success) {
         localStorage.setItem("isLoggedIn", "true")
         localStorage.setItem("userEmail", res.data.user.email)
-        localStorage.setItem("token", res.data.token) // kalau API pakai JWT
 
         router.push("/dashboard")
       } else {
