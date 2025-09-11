@@ -54,17 +54,26 @@ const password = ref("")
 const errorMessage = ref("")
 
 const handleLogin = () => {
-  const loginUser = {
-    email: "admin@mail.com",
-    password: "123456"
-  }
+  try {
+      // Request ke API login
+      const res = await axios.post("https://example.com/api/login", {
+        email: email.value,
+        password: password.value
+      })
 
-  if (email.value === loginUser.email && password.value === loginUser.password) {
-    localStorage.setItem("isLoggedIn", "true")
-    localStorage.setItem("userEmail", email.value)
-    router.push("/dashboard")
-  } else {
-    errorMessage.value = "Email atau Password salah!"
-  }
+      // Misal API balikin token & data user
+      if (res.data.success) {
+        localStorage.setItem("isLoggedIn", "true")
+        localStorage.setItem("userEmail", res.data.user.email)
+        localStorage.setItem("token", res.data.token) // kalau API pakai JWT
+
+        router.push("/dashboard")
+      } else {
+        errorMessage.value = res.data.message || "Email atau Password salah!"
+      }
+    } catch (err) {
+      errorMessage.value = "Gagal login, cek koneksi atau server!"
+      console.error(err)
+    }
 }
 </script>
