@@ -7,7 +7,7 @@
 
         <div class="p-6">
             <h1 class="text-2xl font-bold">Home Page</h1>
-            <p>Selamat datang di Dashboard.</p>
+            <p>Selamat datang <span ref="userLogins"></span>di Dashboard.</p>
             <br />
             <p><button @click="logout" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-1 transition">Logout</button></p>
             
@@ -43,10 +43,12 @@ import { ref, onMounted } from "vue"
 import { useRouter } from "vue-router"
 const router = useRouter()
 const users = ref([])
+const userLogins = ref(null);
 
 onMounted(async () => {
   const res = await fetch("https://jsonplaceholder.typicode.com/users")
   users.value = await res.json()
+  userLogins.value.innerHTML = `[<b>${localStorage.getItem('userEmail')}</b>] `
 })
 
 const logout = () => {
