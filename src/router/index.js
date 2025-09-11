@@ -2,13 +2,20 @@ import { createRouter, createWebHistory } from "vue-router"
 import HomePage from "../components/home/HomePage.vue"
 import AboutPage from "../components/about/AboutPage.vue"
 import LoginPage from "../components/login/LoginPage.vue"
+import DashboardPage from "../components/dashboard/DashboardPage.vue"
 
 const routes = [
   {
-    path: "/",
+    path: "/home",
     name: "Home",
     component: HomePage,
-    meta: { requiresAuth: true } // butuh login
+    meta: { requiresAuth: true }
+  },
+  {
+    path: "/dashboard",
+    name: "Dashboard",
+    component: DashboardPage,
+    meta: { requiresAuth: true }
   },
   {
     path: "/about",
@@ -17,7 +24,7 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-    path: '/login',
+    path: '/',
     name: 'Login',
     component: LoginPage
   }
@@ -31,9 +38,9 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const isLoggedIn = localStorage.getItem("isLoggedIn")
   if (to.meta.requiresAuth && !isLoggedIn) {
-    next("/login") 
+    next("/")
   } else {
-    next() 
+    next('/dashboard')
   }
 })
 

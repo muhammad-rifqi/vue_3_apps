@@ -54,16 +54,15 @@ const password = ref("")
 const errorMessage = ref("")
 
 const handleLogin = () => {
-  const dummyUser = {
+  const loginUser = {
     email: "admin@mail.com",
     password: "123456"
   }
 
-  if (email.value === dummyUser.email && password.value === dummyUser.password) {
+  if (email.value === loginUser.email && password.value === loginUser.password) {
     localStorage.setItem("isLoggedIn", "true")
     localStorage.setItem("userEmail", email.value)
-
-    router.push("/")
+    router.push("/dashboard")
   } else {
     errorMessage.value = "Email atau Password salah!"
   }
