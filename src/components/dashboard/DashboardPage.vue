@@ -20,12 +20,9 @@
 import { ref, onMounted } from "vue"
 import { useRouter } from "vue-router"
 const router = useRouter()
-const wilayahs = ref([])
 const userLogins = ref(null);
 
 onMounted(async () => {
-  const res = await fetch("https://laravel.rifhandi.com/api/userslogin")
-  wilayahs.value = await res.json()
   userLogins.value.innerHTML = `[<b>${localStorage.getItem('userEmail')}</b>] `
 })
 
