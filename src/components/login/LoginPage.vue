@@ -65,7 +65,7 @@ const handleLogin =  async () => {
       // Misal API balikin token & data user
       if (res.data.success) {
         localStorage.setItem("isLoggedIn", "true")
-        localStorage.setItem("userEmail", res.data.user.email)
+        localStorage.setItem("userEmail", res.data.email)
 
         router.push("/dashboard")
       } else {
